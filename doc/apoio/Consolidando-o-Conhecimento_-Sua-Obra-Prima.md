@@ -44,5 +44,5 @@ Este projeto final é a sua oportunidade de sintetizar tudo o que aprendeu. Nêo
 
 ---
 
-[Capítulo Anterior: Análise de Tendências](./capitulo_09.md) | [Voltar ao Início](../curso_completo.md)
+[Capítulo Anterior: Análise de Tendências](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/)
 _

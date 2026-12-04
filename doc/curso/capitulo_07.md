@@ -44,5 +44,5 @@ Ao final deste capítulo, você será capaz de pensar em suas criações nêo ma
 
 ---
 
-[Capítulo Anterior: O Segredo do Hiper-realismo](./capitulo_06.md) | [Voltar ao Início](../curso_completo.md) | [Próximo Capítulo: Pós-processamento e Workflow](./capitulo_08.md)
+[Capítulo Anterior: O Segredo do Hiper-realismo](./capitulo_06.md) | [Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Próximo Capítulo: Pós-processamento e Workflow](./capitulo_08.md)
 _

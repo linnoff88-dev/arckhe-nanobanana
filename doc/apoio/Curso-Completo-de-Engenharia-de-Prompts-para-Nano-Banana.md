@@ -14,13 +14,13 @@ Este curso foi meticulosamente pesquisado e estruturado para fornecer um conheci
 
 O curso está dividido em 10 capítulos, cada um focado em um aspecto crucial da engenharia de prompts. Recomenda-se seguir a ordem para uma experiência de aprendizado progressiva.
 
-*   [Capítulo 1: Introduçêo à Engenharia de Prompts com Nano Banana](./capitulo_01.md)
-*   [Capítulo 2: A Anatomia de um Prompt Vencedor](./capitulo_02.md)
-*   [Capítulo 3: Mergulhando nos Estilos e Características de Design](./capitulo_03.md)
-*   [Capítulo 4: Nano Banana Pro: A Estrutura JSON para Controle Total](./capitulo_04.md)
-*   [Capítulo 5: Técnicas Avançadas de Prompting](./capitulo_05.md)
-*   [Capítulo 6: O Segredo do Hiper-realismo: Criando Imagens que Enganam](./capitulo_06.md)
-*   [Capítulo 7: Da Imagem ao Vídeo: Animando suas Criações com Veo](./capitulo_07.md)
-*   [Capítulo 8: Pós-processamento e Workflow: Elevando suas Imagens a Outro Nível](./capitulo_08.md)
-*   [Capítulo 9: Análise de Tendências e Cases Virais de 2025](./capitulo_09.md)
-*   [Capítulo 10: Projeto Final e Próximos Passos na sua Jornada com IA](./capitulo_10.md)
+*   [Capítulo 1: Introduçêo à Engenharia de Prompts com Nano Banana](https://linnoff88-dev.github.io/arckhe-nanobanana/)
+*   [Capítulo 2: A Anatomia de um Prompt Vencedor](https://linnoff88-dev.github.io/arckhe-nanobanana/)
+*   [Capítulo 3: Mergulhando nos Estilos e Características de Design](https://linnoff88-dev.github.io/arckhe-nanobanana/)
+*   [Capítulo 4: Nano Banana Pro: A Estrutura JSON para Controle Total](https://linnoff88-dev.github.io/arckhe-nanobanana/)
+*   [Capítulo 5: Técnicas Avançadas de Prompting](https://linnoff88-dev.github.io/arckhe-nanobanana/)
+*   [Capítulo 6: O Segredo do Hiper-realismo: Criando Imagens que Enganam](https://linnoff88-dev.github.io/arckhe-nanobanana/)
+*   [Capítulo 7: Da Imagem ao Vídeo: Animando suas Criações com Veo](https://linnoff88-dev.github.io/arckhe-nanobanana/)
+*   [Capítulo 8: Pós-processamento e Workflow: Elevando suas Imagens a Outro Nível](https://linnoff88-dev.github.io/arckhe-nanobanana/)
+*   [Capítulo 9: Análise de Tendências e Cases Virais de 2025](https://linnoff88-dev.github.io/arckhe-nanobanana/)
+*   [Capítulo 10: Projeto Final e Próximos Passos na sua Jornada com IA](https://linnoff88-dev.github.io/arckhe-nanobanana/)

@@ -51,5 +51,5 @@ Este capítulo irá desmistificar o pós-processamento e mostrar que ele nêo é
 
 ---
 
-[Capítulo Anterior: Da Imagem ao Vídeo](./capitulo_07.md) | [Voltar ao Início](../curso_completo.md) | [Próximo Capítulo: Análise de Tendências](./capitulo_09.md)
+[Capítulo Anterior: Da Imagem ao Vídeo](./capitulo_07.md) | [Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Próximo Capítulo: Análise de Tendências](./capitulo_09.md)
 _

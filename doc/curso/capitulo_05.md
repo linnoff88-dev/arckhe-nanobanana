@@ -42,5 +42,5 @@ Estas técnicas avançadas transformam o processo de geraçêo de imagens de um 
 
 ---
 
-[Capítulo Anterior: A Estrutura JSON](./capitulo_04.md) | [Voltar ao Início](../curso_completo.md) | [Próximo Capítulo: O Segredo do Hiper-realismo](./capitulo_06.md)
+[Capítulo Anterior: A Estrutura JSON](./capitulo_04.md) | [Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Próximo Capítulo: O Segredo do Hiper-realismo](./capitulo_06.md)
 _

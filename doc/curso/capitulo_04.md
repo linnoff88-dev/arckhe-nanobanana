@@ -50,5 +50,5 @@ Dominar a estrutura JSON é o que separa os amadores dos profissionais no uso do
 
 ---
 
-[Capítulo Anterior: Mergulhando nos Estilos](./capitulo_03.md) | [Voltar ao Início](../curso_completo.md) | [Próximo Capítulo: Técnicas Avançadas](./capitulo_05.md)
+[Capítulo Anterior: Mergulhando nos Estilos](./capitulo_03.md) | [Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Próximo Capítulo: Técnicas Avançadas](./capitulo_05.md)
 _

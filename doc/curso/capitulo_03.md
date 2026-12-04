@@ -40,5 +40,5 @@ Este capítulo é um convite à experimentaçêo. Ao final, você terá um reper
 
 ---
 
-[Capítulo Anterior: A Anatomia de um Prompt](./capitulo_02.md) | [Voltar ao Início](../curso_completo.md) | [Próximo Capítulo: A Estrutura JSON](./capitulo_04.md)
+[Capítulo Anterior: A Anatomia de um Prompt](./capitulo_02.md) | [Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Próximo Capítulo: A Estrutura JSON](./capitulo_04.md)
 _

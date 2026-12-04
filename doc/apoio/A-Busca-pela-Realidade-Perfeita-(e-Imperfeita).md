@@ -49,5 +49,5 @@ Ao dominar as técnicas deste capítulo, você nêo estará mais apenas criando 
 
 ---
 
-[Capítulo Anterior: Técnicas Avançadas](./capitulo_05.md) | [Voltar ao Início](../curso_completo.md) | [Próximo Capítulo: Da Imagem ao Vídeo](./capitulo_07.md)
+[Capítulo Anterior: Técnicas Avançadas](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Próximo Capítulo: Da Imagem ao Vídeo](https://linnoff88-dev.github.io/arckhe-nanobanana/)
 _

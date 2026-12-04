@@ -43,5 +43,5 @@ Ao final deste capítulo, você será capaz de identificar e utilizar cada um de
 
 ---
 
-[Capítulo Anterior: Introduçêo](./capitulo_01.md) | [Voltar ao Início](../curso_completo.md) | [Próximo Capítulo: Mergulhando nos Estilos](./capitulo_03.md)
+[Capítulo Anterior: Introduçêo](./capitulo_01.md) | [Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Próximo Capítulo: Mergulhando nos Estilos](./capitulo_03.md)
 _

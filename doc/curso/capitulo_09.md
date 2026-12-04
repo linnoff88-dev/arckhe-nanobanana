@@ -48,5 +48,5 @@ Este capítulo serve como uma ponte entre a teoria técnica e a aplicaçêo cult
 
 ---
 
-[Capítulo Anterior: Pós-processamento e Workflow](./capitulo_08.md) | [Voltar ao Início](../curso_completo.md) | [Próximo Capítulo: Projeto Final](./capitulo_10.md)
+[Capítulo Anterior: Pós-processamento e Workflow](./capitulo_08.md) | [Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Próximo Capítulo: Projeto Final](./capitulo_10.md)
 _

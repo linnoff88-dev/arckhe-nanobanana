@@ -39,4 +39,4 @@ Neste capítulo, construiremos a base sólida necessária para os conceitos avan
 
 ---
 
-[Voltar ao Início](../curso_completo.md) | [Próximo Capítulo: A Anatomia de um Prompt Vencedor](./capitulo_02.md)
+[Voltar ao Início](https://linnoff88-dev.github.io/arckhe-nanobanana/) | [Próximo Capítulo: A Anatomia de um Prompt Vencedor](./capitulo_02.md)
