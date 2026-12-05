@@ -1,15 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 3.10 - Projeto Final: Produçêo Audiovisual Completa | Supercurso Nano Banana</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 3.10 - Projeto Final: Produção Audiovisual Completa | Supercurso Nano Banana</title> <script src="https://cdn.tailwindcss.com"></script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script> tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -26,759 +46,7 @@
                     }
                 }
             }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-        }
-        .gradient-celebration {
-            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-dark-800/95 backdrop-blur-sm border-b border-dark-600">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center space-x-4">
-                    <a href="../trilha3/" class="text-2xl hover:scale-110 transition-transform">🍌</a>
-                    <div>
-                        <div class="text-sm text-neutral-400">Trilha 3 - Produçêo Audiovisual</div>
-                        <div class="font-semibold gradient-text">Módulo 3.10 - Projeto Final</div>
-                    </div>
-                    <span class="text-neutral-500 hidden sm:inline mx-2">|</span>
-                    <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 font-bold text-lg hidden sm:inline transition-colors">
-                        ARCKHÉ AI
-                    </a>
-                </div>
-                <button id="themeToggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors">
-                    <span class="dark:hidden">🌙</span>
-                    <span class="hidden dark:inline">☀️</span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="gradient-celebration py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="text-6xl mb-4">🎬🏆</div>
-            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
-                Projeto Final
-            </h1>
-            <p class="text-xl md:text-2xl text-white/90 mb-2">
-                Produçêo Audiovisual Completa
-            </p>
-            <p class="text-lg text-white/80">
-                Demonstre todo seu conhecimento em um projeto profissional
-            </p>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-        <!-- Introduction -->
-        <section class="mb-16">
-            <div class="bg-dark-800 rounded-xl p-8 border border-purple-500/30">
-                <h2 class="text-3xl font-bold mb-6 gradient-text">🎯 Sobre o Projeto Final</h2>
-                <div class="space-y-4 text-neutral-200">
-                    <p class="text-lg">
-                        Chegou o momento de aplicar tudo o que você aprendeu nas três trilhas do Supercurso Nano Banana!
-                        Este projeto final é sua oportunidade de demonstrar maestria em produçêo audiovisual com IA.
-                    </p>
-                    <p>
-                        Você criará uma produçêo audiovisual completa, do conceito à entrega final, utilizando
-                        todas as técnicas e ferramentas que dominou ao longo do curso.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Briefing -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-6 text-purple-400">📋 Briefing do Projeto</h2>
-            <div class="bg-dark-800 rounded-xl p-8 border border-dark-600">
-                <h3 class="text-2xl font-semibold mb-4 text-purple-300">Objetivo</h3>
-                <p class="text-neutral-200 mb-6">
-                    Criar um <strong>curta-metragem</strong> ou <strong>vídeo comercial</strong> de 30 a 60 segundos
-                    que demonstre qualidade profissional e narrativa coesa.
-                </p>
-
-                <h3 class="text-2xl font-semibold mb-4 text-purple-300">Escolha seu Formato</h3>
-                <div class="grid md:grid-cols-2 gap-6 mb-6">
-                    <div class="bg-dark-700 rounded-lg p-6 border border-purple-500/20">
-                        <div class="text-3xl mb-3">🎭</div>
-                        <h4 class="text-xl font-semibold mb-3 text-purple-300">Curta-Metragem</h4>
-                        <ul class="space-y-2 text-neutral-300">
-                            <li>• História narrativa completa</li>
-                            <li>• Arco dramático definido</li>
-                            <li>• Personagens e ambientaçêo</li>
-                            <li>• Emoçêo e impacto</li>
-                        </ul>
-                    </div>
-                    <div class="bg-dark-700 rounded-lg p-6 border border-pink-500/20">
-                        <div class="text-3xl mb-3">📺</div>
-                        <h4 class="text-xl font-semibold mb-3 text-pink-300">Vídeo Comercial</h4>
-                        <ul class="space-y-2 text-neutral-300">
-                            <li>• Produto ou serviço (real ou fictício)</li>
-                            <li>• Mensagem clara e objetiva</li>
-                            <li>• Identidade visual consistente</li>
-                            <li>• Call-to-action efetivo</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-lg p-6 border border-purple-500/30">
-                    <h4 class="text-lg font-semibold mb-3 text-purple-200">💡 Dica de Ouro</h4>
-                    <p class="text-neutral-300">
-                        Escolha um tema que você domine ou tenha interesse genuíno. A paixêo pelo projeto
-                        transparece no resultado final e torna o processo mais prazeroso e criativo!
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Requisitos Técnicos -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-6 text-purple-400">✅ Requisitos Técnicos Obrigatórios</h2>
-            <div class="bg-dark-800 rounded-xl p-8 border border-dark-600">
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="space-y-4">
-                        <div class="flex items-start space-x-3">
-                            <div class="text-2xl">🎬</div>
-                            <div>
-                                <h4 class="font-semibold text-purple-300 mb-1">Múltiplas Cenas</h4>
-                                <p class="text-neutral-300 text-sm">Mínimo de 3 cenas diferentes, com transições suaves</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <div class="text-2xl">🎵</div>
-                            <div>
-                                <h4 class="font-semibold text-purple-300 mb-1">Áudio Completo</h4>
-                                <p class="text-neutral-300 text-sm">Música, efeitos sonoros e/ou narraçêo sincronizados</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <div class="text-2xl">🎨</div>
-                            <div>
-                                <h4 class="font-semibold text-purple-300 mb-1">Pós-Produçêo</h4>
-                                <p class="text-neutral-300 text-sm">Correçêo de cor, efeitos visuais e ediçêo profissional</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <div class="text-2xl">📝</div>
-                            <div>
-                                <h4 class="font-semibold text-purple-300 mb-1">Legendas/Texto</h4>
-                                <p class="text-neutral-300 text-sm">Créditos e/ou textos informativos bem formatados</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="space-y-4">
-                        <div class="flex items-start space-x-3">
-                            <div class="text-2xl">🎭</div>
-                            <div>
-                                <h4 class="font-semibold text-purple-300 mb-1">Consistência Visual</h4>
-                                <p class="text-neutral-300 text-sm">Estilo coeso entre todas as cenas geradas</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <div class="text-2xl">⚡</div>
-                            <div>
-                                <h4 class="font-semibold text-purple-300 mb-1">Ritmo e Timing</h4>
-                                <p class="text-neutral-300 text-sm">Duraçêo apropriada de cada cena, sem arrastar</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <div class="text-2xl">🎯</div>
-                            <div>
-                                <h4 class="font-semibold text-purple-300 mb-1">Mensagem Clara</h4>
-                                <p class="text-neutral-300 text-sm">Narrativa compreensível e impactante</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <div class="text-2xl">🏆</div>
-                            <div>
-                                <h4 class="font-semibold text-purple-300 mb-1">Qualidade Técnica</h4>
-                                <p class="text-neutral-300 text-sm">Exportaçêo em alta resoluçêo (mín. 1080p)</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Pipeline de Produçêo -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-6 text-purple-400">🔄 Pipeline de Produçêo Completo</h2>
-            <div class="space-y-4">
-                <!-- Step 1 -->
-                <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-purple-500">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="bg-purple-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</div>
-                        <h3 class="text-xl font-semibold text-purple-300">Desenvolvimento do Roteiro</h3>
-                    </div>
-                    <ul class="ml-11 space-y-2 text-neutral-300">
-                        <li>• Defina o conceito central e mensagem principal</li>
-                        <li>• Escreva o roteiro detalhado com descriçêo de cada cena</li>
-                        <li>• Determine diálogos, narraçêo ou texto on-screen</li>
-                        <li>• Planeje o arco narrativo (início, meio, fim)</li>
-                    </ul>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-purple-400">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="bg-purple-400 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</div>
-                        <h3 class="text-xl font-semibold text-purple-300">Storyboard e Pré-Visualizaçêo</h3>
-                    </div>
-                    <ul class="ml-11 space-y-2 text-neutral-300">
-                        <li>• Crie storyboard visual (sketches ou frames de referência)</li>
-                        <li>• Defina enquadramentos e movimentos de câmera</li>
-                        <li>• Planeje transições entre cenas</li>
-                        <li>• Estabeleça paleta de cores e mood visual</li>
-                    </ul>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-pink-500">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="bg-pink-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">3</div>
-                        <h3 class="text-xl font-semibold text-pink-300">Geraçêo de Vídeos com IA</h3>
-                    </div>
-                    <ul class="ml-11 space-y-2 text-neutral-300">
-                        <li>• Gere cada cena usando RunwayML, Pika ou Kling AI</li>
-                        <li>• Utilize prompts refinados para consistência visual</li>
-                        <li>• Gere múltiplas versões e selecione as melhores</li>
-                        <li>• Aplique técnicas de img2video para maior controle</li>
-                    </ul>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-pink-400">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="bg-pink-400 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">4</div>
-                        <h3 class="text-xl font-semibold text-pink-300">Ediçêo e Montagem</h3>
-                    </div>
-                    <ul class="ml-11 space-y-2 text-neutral-300">
-                        <li>• Importe todos os clipes no CapCut, DaVinci ou Premiere</li>
-                        <li>• Organize timeline e faça cortes precisos</li>
-                        <li>• Adicione transições suaves e efeitos visuais</li>
-                        <li>• Corrija cor e ajuste exposiçêo/contraste</li>
-                        <li>• Insira textos, legendas e créditos</li>
-                    </ul>
-                </div>
-
-                <!-- Step 5 -->
-                <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-purple-300">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="bg-purple-300 text-dark-900 w-8 h-8 rounded-full flex items-center justify-center font-bold">5</div>
-                        <h3 class="text-xl font-semibold text-purple-300">Design de Áudio</h3>
-                    </div>
-                    <ul class="ml-11 space-y-2 text-neutral-300">
-                        <li>• Selecione ou gere música de fundo (Suno AI, Udio)</li>
-                        <li>• Adicione efeitos sonoros apropriados</li>
-                        <li>• Grave ou gere narraçêo (ElevenLabs, PlayHT)</li>
-                        <li>• Mixe áudio com níveis balanceados</li>
-                        <li>• Sincronize áudio perfeitamente com vídeo</li>
-                    </ul>
-                </div>
-
-                <!-- Step 6 -->
-                <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-pink-300">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="bg-pink-300 text-dark-900 w-8 h-8 rounded-full flex items-center justify-center font-bold">6</div>
-                        <h3 class="text-xl font-semibold text-pink-300">Finalizaçêo e Export</h3>
-                    </div>
-                    <ul class="ml-11 space-y-2 text-neutral-300">
-                        <li>• Revise projeto completo múltiplas vezes</li>
-                        <li>• Ajuste detalhes finais de timing e áudio</li>
-                        <li>• Exporte em 1080p ou 4K (H.264, MP4)</li>
-                        <li>• Teste em diferentes dispositivos</li>
-                        <li>• Crie versões alternativas se necessário</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Checklist de Qualidade -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-6 text-purple-400">🎯 Checklist de Qualidade Profissional</h2>
-            <div class="bg-dark-800 rounded-xl p-8 border border-dark-600">
-                <p class="text-neutral-200 mb-6">
-                    Antes de considerar seu projeto finalizado, verifique cada item desta lista:
-                </p>
-
-                <div class="space-y-6">
-                    <div>
-                        <h3 class="text-lg font-semibold text-purple-300 mb-3">📹 Vídeo</h3>
-                        <div class="space-y-2 ml-4">
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Todas as cenas têm qualidade visual consistente</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Sem artefatos visíveis ou glitches indesejados</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Transições suaves e apropriadas ao contexto</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Correçêo de cor aplicada uniformemente</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Textos legíveis e bem posicionados</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 class="text-lg font-semibold text-purple-300 mb-3">🎵 Áudio</h3>
-                        <div class="space-y-2 ml-4">
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Música de fundo em volume apropriado</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Narraçêo clara e bem articulada (se aplicável)</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Efeitos sonoros sincronizados com ações visuais</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Sem clipping ou distorçêo de áudio</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Fade in/out suaves no início e fim</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 class="text-lg font-semibold text-purple-300 mb-3">📖 Narrativa</h3>
-                        <div class="space-y-2 ml-4">
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>História clara e compreensível</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Estrutura narrativa com começo, meio e fim</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Ritmo adequado sem momentos vazios</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Mensagem/objetivo claro do projeto</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Impacto emocional ou call-to-action efetivo</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 class="text-lg font-semibold text-purple-300 mb-3">⚙️ Técnico</h3>
-                        <div class="space-y-2 ml-4">
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Resoluçêo mínima 1080p (1920x1080)</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Taxa de quadros consistente (24/30/60fps)</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Formato MP4 com codec H.264</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Duraçêo entre 30 e 60 segundos</span>
-                            </label>
-                            <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer">
-                                <input type="checkbox" class="w-5 h-5 rounded border-dark-600">
-                                <span>Créditos finais incluídos</span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Documentaçêo do Processo -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-6 text-purple-400">📸 Documentaçêo do Processo (Making Of)</h2>
-            <div class="bg-dark-800 rounded-xl p-8 border border-dark-600">
-                <p class="text-neutral-200 mb-6">
-                    Além do vídeo final, documente seu processo criativo! Isso demonstra profissionalismo e
-                    ajuda outros criadores a aprenderem com sua experiência.
-                </p>
-
-                <h3 class="text-xl font-semibold mb-4 text-purple-300">O que documentar:</h3>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-dark-700 rounded-lg p-6">
-                        <h4 class="font-semibold text-purple-300 mb-3">📝 Conceito e Planejamento</h4>
-                        <ul class="space-y-2 text-neutral-300 text-sm">
-                            <li>• Inspiraçêo e referências visuais</li>
-                            <li>• Esboços do storyboard</li>
-                            <li>• Roteiro original (e iterações)</li>
-                            <li>• Mood board e paleta de cores</li>
-                        </ul>
-                    </div>
-                    <div class="bg-dark-700 rounded-lg p-6">
-                        <h4 class="font-semibold text-purple-300 mb-3">⚙️ Ferramentas e Técnicas</h4>
-                        <ul class="space-y-2 text-neutral-300 text-sm">
-                            <li>• IAs utilizadas e por quê</li>
-                            <li>• Prompts principais (texto ou imagem)</li>
-                            <li>• Softwares de ediçêo empregados</li>
-                            <li>• Técnicas especiais aplicadas</li>
-                        </ul>
-                    </div>
-                    <div class="bg-dark-700 rounded-lg p-6">
-                        <h4 class="font-semibold text-purple-300 mb-3">🎬 Produçêo</h4>
-                        <ul class="space-y-2 text-neutral-300 text-sm">
-                            <li>• Screenshots do processo de geraçêo</li>
-                            <li>• Comparaçêo entre versões</li>
-                            <li>• Challenges e soluções encontradas</li>
-                            <li>• Timeline da ediçêo</li>
-                        </ul>
-                    </div>
-                    <div class="bg-dark-700 rounded-lg p-6">
-                        <h4 class="font-semibold text-purple-300 mb-3">💡 Aprendizados</h4>
-                        <ul class="space-y-2 text-neutral-300 text-sm">
-                            <li>• O que funcionou bem</li>
-                            <li>• Dificuldades enfrentadas</li>
-                            <li>• Como você resolveu problemas</li>
-                            <li>• O que faria diferente</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mt-6 bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-lg p-6 border border-purple-500/30">
-                    <h4 class="text-lg font-semibold mb-3 text-purple-200">📱 Formatos de Documentaçêo</h4>
-                    <ul class="space-y-2 text-neutral-300">
-                        <li>• <strong>Documento PDF:</strong> Apresentaçêo visual do processo</li>
-                        <li>• <strong>Video Making Of:</strong> Gravaçêo de tela ou vlog explicativo</li>
-                        <li>• <strong>Post de Blog:</strong> Artigo detalhado com imagens</li>
-                        <li>• <strong>Thread no Twitter/LinkedIn:</strong> Compartilhe o processo passo a passo</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Formato de Entrega -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-6 text-purple-400">📦 Formato de Entrega e Apresentaçêo</h2>
-            <div class="bg-dark-800 rounded-xl p-8 border border-dark-600">
-                <h3 class="text-xl font-semibold mb-4 text-purple-300">Itens Obrigatórios para Entrega</h3>
-                <div class="space-y-4 mb-8">
-                    <div class="flex items-start space-x-3 bg-dark-700 rounded-lg p-4">
-                        <div class="text-2xl">🎬</div>
-                        <div class="flex-1">
-                            <h4 class="font-semibold text-purple-300 mb-1">1. Vídeo Final</h4>
-                            <p class="text-neutral-300 text-sm mb-2">Arquivo MP4, 1080p+, 30-60 segundos</p>
-                            <p class="text-neutral-400 text-xs">Nome do arquivo: ProjetoFinal_[SeuNome].mp4</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start space-x-3 bg-dark-700 rounded-lg p-4">
-                        <div class="text-2xl">📄</div>
-                        <div class="flex-1">
-                            <h4 class="font-semibold text-purple-300 mb-1">2. Documentaçêo Técnica</h4>
-                            <p class="text-neutral-300 text-sm mb-2">PDF ou documento descrevendo:</p>
-                            <ul class="text-neutral-400 text-xs space-y-1 ml-4">
-                                <li>- Conceito e objetivo do projeto</li>
-                                <li>- Ferramentas de IA utilizadas</li>
-                                <li>- Principais prompts (3-5 exemplos)</li>
-                                <li>- Desafios e soluções</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start space-x-3 bg-dark-700 rounded-lg p-4">
-                        <div class="text-2xl">🎨</div>
-                        <div class="flex-1">
-                            <h4 class="font-semibold text-purple-300 mb-1">3. Material de Apoio (Opcional mas Recomendado)</h4>
-                            <p class="text-neutral-300 text-sm mb-2">Pode incluir:</p>
-                            <ul class="text-neutral-400 text-xs space-y-1 ml-4">
-                                <li>- Storyboard original</li>
-                                <li>- Roteiro escrito</li>
-                                <li>- Making of ou video log</li>
-                                <li>- Screenshots do processo</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <h3 class="text-xl font-semibold mb-4 text-purple-300">Como Apresentar seu Projeto</h3>
-                <div class="bg-dark-700 rounded-lg p-6">
-                    <ol class="space-y-3 text-neutral-300">
-                        <li class="flex items-start space-x-3">
-                            <span class="font-bold text-purple-400">1.</span>
-                            <span><strong>Contexto:</strong> Explique brevemente a ideia e objetivo (30 segundos)</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <span class="font-bold text-purple-400">2.</span>
-                            <span><strong>Exibiçêo:</strong> Mostre o vídeo final completo</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <span class="font-bold text-purple-400">3.</span>
-                            <span><strong>Processo:</strong> Compartilhe insights sobre produçêo (1-2 minutos)</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <span class="font-bold text-purple-400">4.</span>
-                            <span><strong>Técnicas:</strong> Destaque ferramentas de IA e técnicas especiais usadas</span>
-                        </li>
-                        <li class="flex items-start space-x-3">
-                            <span class="font-bold text-purple-400">5.</span>
-                            <span><strong>Aprendizados:</strong> O que você aprendeu e levará para próximos projetos</span>
-                        </li>
-                    </ol>
-                </div>
-
-                <div class="mt-6 bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-lg p-6 border border-purple-500/30">
-                    <h4 class="text-lg font-semibold mb-3 text-purple-200">🌐 Compartilhe com o Mundo!</h4>
-                    <p class="text-neutral-300 mb-3">
-                        Publique seu projeto nas redes sociais e marque o Supercurso Nano Banana!
-                        Adoraríamos ver e compartilhar seu trabalho incrível.
-                    </p>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="bg-dark-800 px-3 py-1 rounded-full text-sm text-purple-300">#NanoBanana</span>
-                        <span class="bg-dark-800 px-3 py-1 rounded-full text-sm text-purple-300">#IAGenerativa</span>
-                        <span class="bg-dark-800 px-3 py-1 rounded-full text-sm text-purple-300">#ProducaoAudiovisual</span>
-                        <span class="bg-dark-800 px-3 py-1 rounded-full text-sm text-purple-300">#ProjetoFinal</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Próximos Passos -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold mb-6 text-purple-400">🚀 Próximos Passos Após o Curso</h2>
-            <div class="bg-dark-800 rounded-xl p-8 border border-dark-600">
-                <p class="text-neutral-200 mb-6">
-                    Parabéns por chegar até aqui! Mas sua jornada na produçêo audiovisual com IA está
-                    apenas começando. Aqui estêo suas próximas possibilidades:
-                </p>
-
-                <div class="grid md:grid-cols-2 gap-6 mb-8">
-                    <div class="bg-dark-700 rounded-lg p-6 border border-purple-500/20">
-                        <div class="text-3xl mb-3">💼</div>
-                        <h3 class="text-xl font-semibold mb-3 text-purple-300">Carreira Profissional</h3>
-                        <ul class="space-y-2 text-neutral-300">
-                            <li>• Ofereça serviços de produçêo de vídeo</li>
-                            <li>• Trabalhe com marketing digital</li>
-                            <li>• Crie conteúdo para redes sociais</li>
-                            <li>• Desenvolva comerciais para empresas</li>
-                            <li>• Consultor em IA para audiovisual</li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-dark-700 rounded-lg p-6 border border-pink-500/20">
-                        <div class="text-3xl mb-3">🎨</div>
-                        <h3 class="text-xl font-semibold mb-3 text-pink-300">Criaçêo Artística</h3>
-                        <ul class="space-y-2 text-neutral-300">
-                            <li>• Desenvolva seu portfólio criativo</li>
-                            <li>• Experimente com arte experimental</li>
-                            <li>• Participe de festivais de cARCKHÉ</li>
-                            <li>• Crie série de conteúdo autoral</li>
-                            <li>• Colabore com outros artistas</li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-dark-700 rounded-lg p-6 border border-purple-500/20">
-                        <div class="text-3xl mb-3">📚</div>
-                        <h3 class="text-xl font-semibold mb-3 text-purple-300">Educaçêo e Comunidade</h3>
-                        <ul class="space-y-2 text-neutral-300">
-                            <li>• Ensine o que aprendeu para outros</li>
-                            <li>• Crie tutoriais e cursos</li>
-                            <li>• Participe de comunidades de IA</li>
-                            <li>• Contribua em fóruns e redes sociais</li>
-                            <li>• Mentore iniciantes na área</li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-dark-700 rounded-lg p-6 border border-pink-500/20">
-                        <div class="text-3xl mb-3">⚡</div>
-                        <h3 class="text-xl font-semibold mb-3 text-pink-300">Inovaçêo e Pesquisa</h3>
-                        <ul class="space-y-2 text-neutral-300">
-                            <li>• Explore novas ferramentas de IA</li>
-                            <li>• Teste técnicas experimentais</li>
-                            <li>• Desenvolva workflows inovadores</li>
-                            <li>• Combine múltiplas IAs criativas</li>
-                            <li>• Fique atualizado com tendências</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="bg-gradient-to-r from-purple-900/40 to-pink-900/40 rounded-lg p-6 border border-purple-500/40">
-                    <h3 class="text-xl font-semibold mb-4 gradient-text">🌟 Continue Aprendendo</h3>
-                    <p class="text-neutral-200 mb-4">
-                        O campo da IA generativa está em constante evoluçêo. Para se manter relevante:
-                    </p>
-                    <ul class="space-y-2 text-neutral-300 mb-4">
-                        <li>• Siga atualizações das principais ferramentas (RunwayML, Midjourney, OpenAI)</li>
-                        <li>• Assista canais especializados em IA e produçêo audiovisual</li>
-                        <li>• Experimente novas ferramentas assim que lançarem</li>
-                        <li>• Participe de comunidades no Discord, Reddit e LinkedIn</li>
-                        <li>• Leia artigos e papers sobre avanços em IA generativa</li>
-                    </ul>
-                    <p class="text-neutral-300 italic">
-                        "A melhor forma de prever o futuro é criá-lo. Continue criando, experimentando e inovando!"
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certificaçêo -->
-        <section class="mb-16">
-            <div class="gradient-celebration rounded-xl p-8 text-center">
-                <div class="text-6xl mb-4">🏆</div>
-                <h2 class="text-3xl font-bold text-white mb-4">Certificaçêo Expert em Produçêo Audiovisual com IA</h2>
-                <p class="text-xl text-white/90 mb-6">
-                    Ao completar este projeto final com qualidade profissional, você demonstra domínio
-                    completo de todas as trilhas do Supercurso Nano Banana!
-                </p>
-
-                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-6 mb-6 inline-block">
-                    <h3 class="text-2xl font-semibold text-white mb-4">Você conquistou habilidades em:</h3>
-                    <div class="grid md:grid-cols-3 gap-4 text-left">
-                        <div>
-                            <div class="text-yellow-300 font-semibold mb-2">⭐ Trilha 1 - Fundamentos</div>
-                            <ul class="text-white/90 text-sm space-y-1">
-                                <li>• Prompting efetivo</li>
-                                <li>• Geraçêo de imagens</li>
-                                <li>• Ferramentas essenciais</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <div class="text-blue-300 font-semibold mb-2">🎨 Trilha 2 - Design Visual</div>
-                            <ul class="text-white/90 text-sm space-y-1">
-                                <li>• Composiçêo avançada</li>
-                                <li>• Identidade visual</li>
-                                <li>• Motion design</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <div class="text-pink-300 font-semibold mb-2">🎬 Trilha 3 - Audiovisual</div>
-                            <ul class="text-white/90 text-sm space-y-1">
-                                <li>• Geraçêo de vídeo</li>
-                                <li>• Ediçêo profissional</li>
-                                <li>• Produçêo completa</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-6 inline-block">
-                    <p class="text-white font-semibold text-lg mb-2">
-                        🎓 Você agora é um Expert Certificado em Produçêo Audiovisual com IA!
-                    </p>
-                    <p class="text-white/80 text-sm">
-                        Compartilhe sua conquista nas redes sociais e em seu portfólio profissional.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Mensagem Final -->
-        <section class="mb-16">
-            <div class="bg-dark-800 rounded-xl p-8 border border-purple-500/30 text-center">
-                <h2 class="text-3xl font-bold mb-6 gradient-text">Uma Última Mensagem</h2>
-                <div class="max-w-3xl mx-auto space-y-4 text-neutral-200">
-                    <p class="text-lg">
-                        Parabéns por completar o Supercurso Nano Banana! Você embarcou em uma jornada
-                        transformadora pelo mundo da produçêo audiovisual com inteligência artificial.
-                    </p>
-                    <p>
-                        Do primeiro prompt até este projeto final, você desenvolveu habilidades que poucos
-                        profissionais no mercado dominam. Você aprendeu nêo apenas a usar ferramentas, mas a
-                        pensar criativamente, resolver problemas e criar narrativas visuais impactantes.
-                    </p>
-                    <p>
-                        Lembre-se: as ferramentas vêo mudar, novas IAs vêo surgir, mas os fundamentos que você
-                        aprendeu — storytelling, composiçêo, ritmo, design — sêo eternos. Use-os como base
-                        para explorar tudo que vier pela frente.
-                    </p>
-                    <p class="text-xl font-semibold gradient-text pt-4">
-                        O futuro da criaçêo audiovisual está em suas mêos. Vá e crie coisas incríveis! 🚀
-                    </p>
-                    <div class="text-5xl pt-6">🍌✨</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Navigation -->
-        <div class="flex justify-between items-center pt-8 border-t border-dark-600">
-            <a href="modulo-3-9.html" class="inline-flex items-center px-6 py-3 bg-dark-700 hover:bg-dark-600 rounded-lg transition-colors">
-                <span class="mr-2">←</span>
-                <span>Módulo 3.9: Distribuiçêo</span>
-            </a>
-            <a href="../trilha3/" class="inline-flex items-center px-6 py-3 gradient-celebration hover:opacity-90 rounded-lg transition-opacity text-white font-semibold">
-                <span>🏆 Voltar à Trilha 3</span>
-            </a>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-dark-800 border-t border-dark-600 py-8 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-400">
-            <p class="gradient-text font-semibold text-lg mb-2">Supercurso Nano Banana</p>
-            <p>Produçêo Audiovisual com IA Generativa</p>
-            <p class="mt-4 text-sm">Trilha 3 - Módulo 3.10: Projeto Final - Produçêo Audiovisual Completa</p>
-        </div>
-    </footer>
-
-    <script>
-        // Theme Toggle
+        } </script> <style>body{font-family:Inter,system-ui,sans-serif}.gradient-celebration{background:linear-gradient(135deg,#a855f7 0,#ec4899 100%)}.gradient-text{background:linear-gradient(135deg,#a855f7 0,#ec4899 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-800/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex items-center justify-between h-16"> <div class="flex items-center space-x-4"> <a href="../trilha3/" class="text-2xl hover:scale-110 transition-transform">🍌</a> <div> <div class="text-sm text-neutral-400">Trilha 3 - Produção Audiovisual</div> <div class="font-semibold gradient-text">Módulo 3.10 - Projeto Final</div> </div> <span class="text-neutral-500 hidden sm:inline mx-2">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 font-bold text-lg hidden sm:inline transition-colors"> ARCKHÉ AI </a> </div> <button id="themeToggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors"> <span class="dark:hidden">🌙</span> <span class="hidden dark:inline">☀️</span> </button> </div> </div> </nav> <section class="gradient-celebration py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"> <div class="text-6xl mb-4">🎬🏆</div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4"> Projeto Final </h1> <p class="text-xl md:text-2xl text-white/90 mb-2"> Produção Audiovisual Completa </p> <p class="text-lg text-white/80"> Demonstre todo seu conhecimento em um projeto profissional </p> </div> </section> <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16"> <div class="bg-dark-800 rounded-xl p-8 border border-purple-500/30"> <h2 class="text-3xl font-bold mb-6 gradient-text">🎯 Sobre o Projeto Final</h2> <div class="space-y-4 text-neutral-200"> <p class="text-lg"> Chegou o momento de aplicar tudo o que você aprendeu nas três trilhas do Supercurso Nano Banana! Este projeto final é sua oportunidade de demonstrar maestria em produção audiovisual com IA. </p> <p> Você criará uma produção audiovisual completa, do conceito à entrega final, utilizando todas as técnicas e ferramentas que dominou ao longo do curso. </p> </div> </div> </section> <section class="mb-16"> <h2 class="text-3xl font-bold mb-6 text-purple-400">📋 Briefing do Projeto</h2> <div class="bg-dark-800 rounded-xl p-8 border border-dark-600"> <h3 class="text-2xl font-semibold mb-4 text-purple-300">Objetivo</h3> <p class="text-neutral-200 mb-6"> Criar um <strong>curta-metragem</strong> ou <strong>vídeo comercial</strong> de 30 a 60 segundos que demonstre qualidade profissional e narrativa coesa. </p> <h3 class="text-2xl font-semibold mb-4 text-purple-300">Escolha seu Formato</h3> <div class="grid md:grid-cols-2 gap-6 mb-6"> <div class="bg-dark-700 rounded-lg p-6 border border-purple-500/20"> <div class="text-3xl mb-3">🎭</div> <h4 class="text-xl font-semibold mb-3 text-purple-300">Curta-Metragem</h4> <ul class="space-y-2 text-neutral-300"> <li>• História narrativa completa</li> <li>• Arco dramático definido</li> <li>• Personagens e ambientação</li> <li>• Emoção e impacto</li> </ul> </div> <div class="bg-dark-700 rounded-lg p-6 border border-pink-500/20"> <div class="text-3xl mb-3">📺</div> <h4 class="text-xl font-semibold mb-3 text-pink-300">Vídeo Comercial</h4> <ul class="space-y-2 text-neutral-300"> <li>• Produto ou serviço (real ou fictício)</li> <li>• Mensagem clara e objetiva</li> <li>• Identidade visual consistente</li> <li>• Call-to-action efetivo</li> </ul> </div> </div> <div class="bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-lg p-6 border border-purple-500/30"> <h4 class="text-lg font-semibold mb-3 text-purple-200">💡 Dica de Ouro</h4> <p class="text-neutral-300"> Escolha um tema que você domine ou tenha interesse genuíno. A paixão pelo projeto transparece no resultado final e torna o processo mais prazeroso e criativo! </p> </div> </div> </section> <section class="mb-16"> <h2 class="text-3xl font-bold mb-6 text-purple-400">✅ Requisitos Técnicos Obrigatórios</h2> <div class="bg-dark-800 rounded-xl p-8 border border-dark-600"> <div class="grid md:grid-cols-2 gap-6"> <div class="space-y-4"> <div class="flex items-start space-x-3"> <div class="text-2xl">🎬</div> <div> <h4 class="font-semibold text-purple-300 mb-1">Múltiplas Cenas</h4> <p class="text-neutral-300 text-sm">Mínimo de 3 cenas diferentes, com transições suaves</p> </div> </div> <div class="flex items-start space-x-3"> <div class="text-2xl">🎵</div> <div> <h4 class="font-semibold text-purple-300 mb-1">Áudio Completo</h4> <p class="text-neutral-300 text-sm">Música, efeitos sonoros e/ou narração sincronizados</p> </div> </div> <div class="flex items-start space-x-3"> <div class="text-2xl">🎨</div> <div> <h4 class="font-semibold text-purple-300 mb-1">Pós-Produção</h4> <p class="text-neutral-300 text-sm">Correção de cor, efeitos visuais e edição profissional</p> </div> </div> <div class="flex items-start space-x-3"> <div class="text-2xl">📝</div> <div> <h4 class="font-semibold text-purple-300 mb-1">Legendas/Texto</h4> <p class="text-neutral-300 text-sm">Créditos e/ou textos informativos bem formatados</p> </div> </div> </div> <div class="space-y-4"> <div class="flex items-start space-x-3"> <div class="text-2xl">🎭</div> <div> <h4 class="font-semibold text-purple-300 mb-1">Consistência Visual</h4> <p class="text-neutral-300 text-sm">Estilo coeso entre todas as cenas geradas</p> </div> </div> <div class="flex items-start space-x-3"> <div class="text-2xl">⚡</div> <div> <h4 class="font-semibold text-purple-300 mb-1">Ritmo e Timing</h4> <p class="text-neutral-300 text-sm">Duração apropriada de cada cena, sem arrastar</p> </div> </div> <div class="flex items-start space-x-3"> <div class="text-2xl">🎯</div> <div> <h4 class="font-semibold text-purple-300 mb-1">Mensagem Clara</h4> <p class="text-neutral-300 text-sm">Narrativa compreensível e impactante</p> </div> </div> <div class="flex items-start space-x-3"> <div class="text-2xl">🏆</div> <div> <h4 class="font-semibold text-purple-300 mb-1">Qualidade Técnica</h4> <p class="text-neutral-300 text-sm">Exportação em alta resolução (mín. 1080p)</p> </div> </div> </div> </div> </div> </section> <section class="mb-16"> <h2 class="text-3xl font-bold mb-6 text-purple-400">🔄 Pipeline de Produção Completo</h2> <div class="space-y-4"> <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-purple-500"> <div class="flex items-center space-x-3 mb-3"> <div class="bg-purple-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</div> <h3 class="text-xl font-semibold text-purple-300">Desenvolvimento do Roteiro</h3> </div> <ul class="ml-11 space-y-2 text-neutral-300"> <li>• Defina o conceito central e mensagem principal</li> <li>• Escreva o roteiro detalhado com descrição de cada cena</li> <li>• Determine diálogos, narração ou texto on-screen</li> <li>• Planeje o arco narrativo (início, meio, fim)</li> </ul> </div> <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-purple-400"> <div class="flex items-center space-x-3 mb-3"> <div class="bg-purple-400 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</div> <h3 class="text-xl font-semibold text-purple-300">Storyboard e Pré-Visualização</h3> </div> <ul class="ml-11 space-y-2 text-neutral-300"> <li>• Crie storyboard visual (sketches ou frames de referência)</li> <li>• Defina enquadramentos e movimentos de câmera</li> <li>• Planeje transições entre cenas</li> <li>• Estabeleça paleta de cores e mood visual</li> </ul> </div> <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-pink-500"> <div class="flex items-center space-x-3 mb-3"> <div class="bg-pink-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">3</div> <h3 class="text-xl font-semibold text-pink-300">Geração de Vídeos com IA</h3> </div> <ul class="ml-11 space-y-2 text-neutral-300"> <li>• Gere cada cena usando RunwayML, Pika ou Kling AI</li> <li>• Utilize prompts refinados para consistência visual</li> <li>• Gere múltiplas versões e selecione as melhores</li> <li>• Aplique técnicas de img2video para maior controle</li> </ul> </div> <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-pink-400"> <div class="flex items-center space-x-3 mb-3"> <div class="bg-pink-400 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">4</div> <h3 class="text-xl font-semibold text-pink-300">Edição e Montagem</h3> </div> <ul class="ml-11 space-y-2 text-neutral-300"> <li>• Importe todos os clipes no CapCut, DaVinci ou Premiere</li> <li>• Organize timeline e faça cortes precisos</li> <li>• Adicione transições suaves e efeitos visuais</li> <li>• Corrija cor e ajuste exposição/contraste</li> <li>• Insira textos, legendas e créditos</li> </ul> </div> <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-purple-300"> <div class="flex items-center space-x-3 mb-3"> <div class="bg-purple-300 text-dark-900 w-8 h-8 rounded-full flex items-center justify-center font-bold">5</div> <h3 class="text-xl font-semibold text-purple-300">Design de Áudio</h3> </div> <ul class="ml-11 space-y-2 text-neutral-300"> <li>• Selecione ou gere música de fundo (Suno AI, Udio)</li> <li>• Adicione efeitos sonoros apropriados</li> <li>• Grave ou gere narração (ElevenLabs, PlayHT)</li> <li>• Mixe áudio com níveis balanceados</li> <li>• Sincronize áudio perfeitamente com vídeo</li> </ul> </div> <div class="bg-dark-800 rounded-xl p-6 border-l-4 border-pink-300"> <div class="flex items-center space-x-3 mb-3"> <div class="bg-pink-300 text-dark-900 w-8 h-8 rounded-full flex items-center justify-center font-bold">6</div> <h3 class="text-xl font-semibold text-pink-300">Finalização e Export</h3> </div> <ul class="ml-11 space-y-2 text-neutral-300"> <li>• Revise projeto completo múltiplas vezes</li> <li>• Ajuste detalhes finais de timing e áudio</li> <li>• Exporte em 1080p ou 4K (H.264, MP4)</li> <li>• Teste em diferentes dispositivos</li> <li>• Crie versões alternativas se necessário</li> </ul> </div> </div> </section> <section class="mb-16"> <h2 class="text-3xl font-bold mb-6 text-purple-400">🎯 Checklist de Qualidade Profissional</h2> <div class="bg-dark-800 rounded-xl p-8 border border-dark-600"> <p class="text-neutral-200 mb-6"> Antes de considerar seu projeto finalizado, verifique cada item desta lista: </p> <div class="space-y-6"> <div> <h3 class="text-lg font-semibold text-purple-300 mb-3">📹 Vídeo</h3> <div class="space-y-2 ml-4"> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Todas as cenas têm qualidade visual consistente</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Sem artefatos visíveis ou glitches indesejados</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Transições suaves e apropriadas ao contexto</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Correção de cor aplicada uniformemente</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Textos legíveis e bem posicionados</span> </label> </div> </div> <div> <h3 class="text-lg font-semibold text-purple-300 mb-3">🎵 Áudio</h3> <div class="space-y-2 ml-4"> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Música de fundo em volume apropriado</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Narração clara e bem articulada (se aplicável)</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Efeitos sonoros sincronizados com ações visuais</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Sem clipping ou distorção de áudio</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Fade in/out suaves no início e fim</span> </label> </div> </div> <div> <h3 class="text-lg font-semibold text-purple-300 mb-3">📖 Narrativa</h3> <div class="space-y-2 ml-4"> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>História clara e compreensível</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Estrutura narrativa com começo, meio e fim</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Ritmo adequado sem momentos vazios</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Mensagem/objetivo claro do projeto</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Impacto emocional ou call-to-action efetivo</span> </label> </div> </div> <div> <h3 class="text-lg font-semibold text-purple-300 mb-3">⚙️ Técnico</h3> <div class="space-y-2 ml-4"> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Resolução mínima 1080p (1920x1080)</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Taxa de quadros consistente (24/30/60fps)</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Formato MP4 com codec H.264</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Duração entre 30 e 60 segundos</span> </label> <label class="flex items-center space-x-3 text-neutral-300 hover:text-neutral-100 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-dark-600"> <span>Créditos finais incluídos</span> </label> </div> </div> </div> </div> </section> <section class="mb-16"> <h2 class="text-3xl font-bold mb-6 text-purple-400">📸 Documentação do Processo (Making Of)</h2> <div class="bg-dark-800 rounded-xl p-8 border border-dark-600"> <p class="text-neutral-200 mb-6"> Além do vídeo final, documente seu processo criativo! Isso demonstra profissionalismo e ajuda outros criadores a aprenderem com sua experiência. </p> <h3 class="text-xl font-semibold mb-4 text-purple-300">O que documentar:</h3> <div class="grid md:grid-cols-2 gap-6"> <div class="bg-dark-700 rounded-lg p-6"> <h4 class="font-semibold text-purple-300 mb-3">📝 Conceito e Planejamento</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• Inspiração e referências visuais</li> <li>• Esboços do storyboard</li> <li>• Roteiro original (e iterações)</li> <li>• Mood board e paleta de cores</li> </ul> </div> <div class="bg-dark-700 rounded-lg p-6"> <h4 class="font-semibold text-purple-300 mb-3">⚙️ Ferramentas e Técnicas</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• IAs utilizadas e por quê</li> <li>• Prompts principais (texto ou imagem)</li> <li>• Softwares de edição empregados</li> <li>• Técnicas especiais aplicadas</li> </ul> </div> <div class="bg-dark-700 rounded-lg p-6"> <h4 class="font-semibold text-purple-300 mb-3">🎬 Produção</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• Screenshots do processo de geração</li> <li>• Comparação entre versões</li> <li>• Challenges e soluções encontradas</li> <li>• Timeline da edição</li> </ul> </div> <div class="bg-dark-700 rounded-lg p-6"> <h4 class="font-semibold text-purple-300 mb-3">💡 Aprendizados</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• O que funcionou bem</li> <li>• Dificuldades enfrentadas</li> <li>• Como você resolveu problemas</li> <li>• O que faria diferente</li> </ul> </div> </div> <div class="mt-6 bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-lg p-6 border border-purple-500/30"> <h4 class="text-lg font-semibold mb-3 text-purple-200">📱 Formatos de Documentação</h4> <ul class="space-y-2 text-neutral-300"> <li>• <strong>Documento PDF:</strong> Apresentação visual do processo</li> <li>• <strong>Video Making Of:</strong> Gravação de tela ou vlog explicativo</li> <li>• <strong>Post de Blog:</strong> Artigo detalhado com imagens</li> <li>• <strong>Thread no Twitter/LinkedIn:</strong> Compartilhe o processo passo a passo</li> </ul> </div> </div> </section> <section class="mb-16"> <h2 class="text-3xl font-bold mb-6 text-purple-400">📦 Formato de Entrega e Apresentação</h2> <div class="bg-dark-800 rounded-xl p-8 border border-dark-600"> <h3 class="text-xl font-semibold mb-4 text-purple-300">Itens Obrigatórios para Entrega</h3> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3 bg-dark-700 rounded-lg p-4"> <div class="text-2xl">🎬</div> <div class="flex-1"> <h4 class="font-semibold text-purple-300 mb-1">1. Vídeo Final</h4> <p class="text-neutral-300 text-sm mb-2">Arquivo MP4, 1080p+, 30-60 segundos</p> <p class="text-neutral-400 text-xs">Nome do arquivo: ProjetoFinal_[SeuNome].mp4</p> </div> </div> <div class="flex items-start space-x-3 bg-dark-700 rounded-lg p-4"> <div class="text-2xl">📄</div> <div class="flex-1"> <h4 class="font-semibold text-purple-300 mb-1">2. Documentação Técnica</h4> <p class="text-neutral-300 text-sm mb-2">PDF ou documento descrevendo:</p> <ul class="text-neutral-400 text-xs space-y-1 ml-4"> <li>- Conceito e objetivo do projeto</li> <li>- Ferramentas de IA utilizadas</li> <li>- Principais prompts (3-5 exemplos)</li> <li>- Desafios e soluções</li> </ul> </div> </div> <div class="flex items-start space-x-3 bg-dark-700 rounded-lg p-4"> <div class="text-2xl">🎨</div> <div class="flex-1"> <h4 class="font-semibold text-purple-300 mb-1">3. Material de Apoio (Opcional mas Recomendado)</h4> <p class="text-neutral-300 text-sm mb-2">Pode incluir:</p> <ul class="text-neutral-400 text-xs space-y-1 ml-4"> <li>- Storyboard original</li> <li>- Roteiro escrito</li> <li>- Making of ou video log</li> <li>- Screenshots do processo</li> </ul> </div> </div> </div> <h3 class="text-xl font-semibold mb-4 text-purple-300">Como Apresentar seu Projeto</h3> <div class="bg-dark-700 rounded-lg p-6"> <ol class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-3"> <span class="font-bold text-purple-400">1.</span> <span><strong>Contexto:</strong> Explique brevemente a ideia e objetivo (30 segundos)</span> </li> <li class="flex items-start space-x-3"> <span class="font-bold text-purple-400">2.</span> <span><strong>Exibição:</strong> Mostre o vídeo final completo</span> </li> <li class="flex items-start space-x-3"> <span class="font-bold text-purple-400">3.</span> <span><strong>Processo:</strong> Compartilhe insights sobre produção (1-2 minutos)</span> </li> <li class="flex items-start space-x-3"> <span class="font-bold text-purple-400">4.</span> <span><strong>Técnicas:</strong> Destaque ferramentas de IA e técnicas especiais usadas</span> </li> <li class="flex items-start space-x-3"> <span class="font-bold text-purple-400">5.</span> <span><strong>Aprendizados:</strong> O que você aprendeu e levará para próximos projetos</span> </li> </ol> </div> <div class="mt-6 bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-lg p-6 border border-purple-500/30"> <h4 class="text-lg font-semibold mb-3 text-purple-200">🌐 Compartilhe com o Mundo!</h4> <p class="text-neutral-300 mb-3"> Publique seu projeto nas redes sociais e marque o Supercurso Nano Banana! Adoraríamos ver e compartilhar seu trabalho incrível. </p> <div class="flex flex-wrap gap-3"> <span class="bg-dark-800 px-3 py-1 rounded-full text-sm text-purple-300">#NanoBanana</span> <span class="bg-dark-800 px-3 py-1 rounded-full text-sm text-purple-300">#IAGenerativa</span> <span class="bg-dark-800 px-3 py-1 rounded-full text-sm text-purple-300">#ProducaoAudiovisual</span> <span class="bg-dark-800 px-3 py-1 rounded-full text-sm text-purple-300">#ProjetoFinal</span> </div> </div> </div> </section> <section class="mb-16"> <h2 class="text-3xl font-bold mb-6 text-purple-400">🚀 Próximos Passos Após o Curso</h2> <div class="bg-dark-800 rounded-xl p-8 border border-dark-600"> <p class="text-neutral-200 mb-6"> Parabéns por chegar até aqui! Mas sua jornada na produção audiovisual com IA está apenas começando. Aqui estão suas próximas possibilidades: </p> <div class="grid md:grid-cols-2 gap-6 mb-8"> <div class="bg-dark-700 rounded-lg p-6 border border-purple-500/20"> <div class="text-3xl mb-3">💼</div> <h3 class="text-xl font-semibold mb-3 text-purple-300">Carreira Profissional</h3> <ul class="space-y-2 text-neutral-300"> <li>• Ofereça serviços de produção de vídeo</li> <li>• Trabalhe com marketing digital</li> <li>• Crie conteúdo para redes sociais</li> <li>• Desenvolva comerciais para empresas</li> <li>• Consultor em IA para audiovisual</li> </ul> </div> <div class="bg-dark-700 rounded-lg p-6 border border-pink-500/20"> <div class="text-3xl mb-3">🎨</div> <h3 class="text-xl font-semibold mb-3 text-pink-300">Criação Artística</h3> <ul class="space-y-2 text-neutral-300"> <li>• Desenvolva seu portfólio criativo</li> <li>• Experimente com arte experimental</li> <li>• Participe de festivais de cinema</li> <li>• Crie série de conteúdo autoral</li> <li>• Colabore com outros artistas</li> </ul> </div> <div class="bg-dark-700 rounded-lg p-6 border border-purple-500/20"> <div class="text-3xl mb-3">📚</div> <h3 class="text-xl font-semibold mb-3 text-purple-300">Educação e Comunidade</h3> <ul class="space-y-2 text-neutral-300"> <li>• Ensine o que aprendeu para outros</li> <li>• Crie tutoriais e cursos</li> <li>• Participe de comunidades de IA</li> <li>• Contribua em fóruns e redes sociais</li> <li>• Mentore iniciantes na área</li> </ul> </div> <div class="bg-dark-700 rounded-lg p-6 border border-pink-500/20"> <div class="text-3xl mb-3">⚡</div> <h3 class="text-xl font-semibold mb-3 text-pink-300">Inovação e Pesquisa</h3> <ul class="space-y-2 text-neutral-300"> <li>• Explore novas ferramentas de IA</li> <li>• Teste técnicas experimentais</li> <li>• Desenvolva workflows inovadores</li> <li>• Combine múltiplas IAs criativas</li> <li>• Fique atualizado com tendências</li> </ul> </div> </div> <div class="bg-gradient-to-r from-purple-900/40 to-pink-900/40 rounded-lg p-6 border border-purple-500/40"> <h3 class="text-xl font-semibold mb-4 gradient-text">🌟 Continue Aprendendo</h3> <p class="text-neutral-200 mb-4"> O campo da IA generativa está em constante evolução. Para se manter relevante: </p> <ul class="space-y-2 text-neutral-300 mb-4"> <li>• Siga atualizações das principais ferramentas (RunwayML, Midjourney, OpenAI)</li> <li>• Assista canais especializados em IA e produção audiovisual</li> <li>• Experimente novas ferramentas assim que lançarem</li> <li>• Participe de comunidades no Discord, Reddit e LinkedIn</li> <li>• Leia artigos e papers sobre avanços em IA generativa</li> </ul> <p class="text-neutral-300 italic"> "A melhor forma de prever o futuro é criá-lo. Continue criando, experimentando e inovando!" </p> </div> </div> </section> <section class="mb-16"> <div class="gradient-celebration rounded-xl p-8 text-center"> <div class="text-6xl mb-4">🏆</div> <h2 class="text-3xl font-bold text-white mb-4">Certificação Expert em Produção Audiovisual com IA</h2> <p class="text-xl text-white/90 mb-6"> Ao completar este projeto final com qualidade profissional, você demonstra domínio completo de todas as trilhas do Supercurso Nano Banana! </p> <div class="bg-white/10 backdrop-blur-sm rounded-lg p-6 mb-6 inline-block"> <h3 class="text-2xl font-semibold text-white mb-4">Você conquistou habilidades em:</h3> <div class="grid md:grid-cols-3 gap-4 text-left"> <div> <div class="text-yellow-300 font-semibold mb-2">⭐ Trilha 1 - Fundamentos</div> <ul class="text-white/90 text-sm space-y-1"> <li>• Prompting efetivo</li> <li>• Geração de imagens</li> <li>• Ferramentas essenciais</li> </ul> </div> <div> <div class="text-blue-300 font-semibold mb-2">🎨 Trilha 2 - Design Visual</div> <ul class="text-white/90 text-sm space-y-1"> <li>• Composição avançada</li> <li>• Identidade visual</li> <li>• Motion design</li> </ul> </div> <div> <div class="text-pink-300 font-semibold mb-2">🎬 Trilha 3 - Audiovisual</div> <ul class="text-white/90 text-sm space-y-1"> <li>• Geração de vídeo</li> <li>• Edição profissional</li> <li>• Produção completa</li> </ul> </div> </div> </div> <div class="bg-white/20 backdrop-blur-sm rounded-lg p-6 inline-block"> <p class="text-white font-semibold text-lg mb-2"> 🎓 Você agora é um Expert Certificado em Produção Audiovisual com IA! </p> <p class="text-white/80 text-sm"> Compartilhe sua conquista nas redes sociais e em seu portfólio profissional. </p> </div> </div> </section> <section class="mb-16"> <div class="bg-dark-800 rounded-xl p-8 border border-purple-500/30 text-center"> <h2 class="text-3xl font-bold mb-6 gradient-text">Uma Última Mensagem</h2> <div class="max-w-3xl mx-auto space-y-4 text-neutral-200"> <p class="text-lg"> Parabéns por completar o Supercurso Nano Banana! Você embarcou em uma jornada transformadora pelo mundo da produção audiovisual com inteligência artificial. </p> <p> Do primeiro prompt até este projeto final, você desenvolveu habilidades que poucos profissionais no mercado dominam. Você aprendeu não apenas a usar ferramentas, mas a pensar criativamente, resolver problemas e criar narrativas visuais impactantes. </p> <p> Lembre-se: as ferramentas vão mudar, novas IAs vão surgir, mas os fundamentos que você aprendeu — storytelling, composição, ritmo, design — são eternos. Use-os como base para explorar tudo que vier pela frente. </p> <p class="text-xl font-semibold gradient-text pt-4"> O futuro da criação audiovisual está em suas mãos. Vá e crie coisas incríveis! 🚀 </p> <div class="text-5xl pt-6">🍌✨</div> </div> </div> </section> <div class="flex justify-between items-center pt-8 border-t border-dark-600"> <a href="modulo-3-9.html" class="inline-flex items-center px-6 py-3 bg-dark-700 hover:bg-dark-600 rounded-lg transition-colors"> <span class="mr-2">←</span> <span>Módulo 3.9: Distribuição</span> </a> <a href="../trilha3/" class="inline-flex items-center px-6 py-3 gradient-celebration hover:opacity-90 rounded-lg transition-opacity text-white font-semibold"> <span>🏆 Voltar à Trilha 3</span> </a> </div> </main> <footer class="bg-dark-800 border-t border-dark-600 py-8 mt-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-400"> <p class="gradient-text font-semibold text-lg mb-2">Supercurso Nano Banana</p> <p>Produção Audiovisual com IA Generativa</p> <p class="mt-4 text-sm">Trilha 3 - Módulo 3.10: Projeto Final - Produção Audiovisual Completa</p> </div> </footer> <script> // Theme Toggle
         const themeToggle = document.getElementById('themeToggle');
         const html = document.documentElement;
 
@@ -791,7 +59,45 @@
         const savedTheme = localStorage.getItem('theme') || 'dark';
         if (savedTheme === 'light') {
             html.classList.remove('dark');
-        }
-    </script>
-</body>
-</html>
+        } </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>
