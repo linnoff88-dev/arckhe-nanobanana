@@ -1,26 +1,27 @@
-[![arckhe-nanobanana — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-nanobanana/)
-
 # arckhe-nanobanana — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-nanobanana](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-nanobanana/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-nanobanana/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-nanobanana/](https://linnoff88-dev.github.io/arckhe-nanobanana/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `.bmad-core/` | Conteúdo publicado |
-| `.claude/` | Conteúdo publicado |
-| `curso/` | Conteúdo publicado |
-| `doc/` | Conteúdo publicado |
-| `ref/` | Conteúdo publicado |
+- `curso`
+- `doc`
+- `index.html`
+- `package-lock.json`
+- `package.json`
+- `recursos.html`
+- `ref`
 
-## Navegação
+## Na mesma família (N13)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-nanobanana/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-nanobanana)
+Outros projetos do núcleo **N13** — Educação ARCKHÉ (cursos temáticos avulsos):
+
+- [curso-monetizacao](https://linnoff88-dev.github.io/arckhe-curso-monetizacao/guia/)
+- [do-prompt-ao-papel](https://linnoff88-dev.github.io/arckhe-do-prompt-ao-papel/guia/)
+- [curso-cinema-ia](https://linnoff88-dev.github.io/arckhe-curso-cinema-ia/guia/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-nanobanana](https://github.com/linnoff88-dev/arckhe-nanobanana)
+ARCKHÉ AI · [arckhe-nanobanana](https://github.com/linnoff88-dev/arckhe-nanobanana)
